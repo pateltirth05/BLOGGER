@@ -10,7 +10,7 @@ const AuthLeftbar = () => {
         <path d="M4 21 Q4 5 20 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
         <circle cx="20" cy="5" r="2" fill="currentColor"/>
       </svg>
-      BlogForge
+      BLOGGER
     </div>
 
     <div className="auth-illustration">

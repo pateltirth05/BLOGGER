@@ -1,7 +1,12 @@
-
+import Navbar from "../components/Navbar"
+import "../style/reader.css"
+import "../style/style.css"
 const Explore = () => {
   return (
-    <div>Explore</div>
+    <>
+    <Navbar/>
+    
+    </>
   )
 }
 

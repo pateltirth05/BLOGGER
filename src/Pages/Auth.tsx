@@ -4,12 +4,13 @@ import "../style/auth.css"
 import "../style/style.css"
 import { supabase } from "../libs/supabase"
 import AuthLeftbar from "../components/AuthLeftbar"
+import { useNavigate } from "react-router-dom"
 const Auth = () => {
 
     const [activeTab,setActivetab]=useState<"login" | "register">("login")
     const [loginEmail, setLoginEmail] = useState("");
 const [loginPassword, setLoginPassword] = useState("");
-
+const navigate=useNavigate()
 // Register
 const [name, setName] = useState("");
 const [registerEmail, setRegisterEmail] = useState("");
@@ -24,6 +25,7 @@ async function signin()
   }
 
   alert("Login Successful!");
+  navigate("/")
 }
 // async function logout() {
 //   const { error } = await supabase.auth.signOut();
