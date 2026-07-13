@@ -5,10 +5,11 @@ const HeroPost = () => {
    const { user } = useAuth();
   return (
     <>
-      <div className="feed-header">
-    <h1>Explore</h1>
-    <p>Posts published by people writing with BlogForge.</p>
-  </div>
+    {user ? <div className="feed-header">
+    <h1>Hello , {user.user_metadata?.full_name || "Writer !"}</h1>
+    <p>Discover amazing stories written with AI.</p>
+  </div> :<div> <h1>Explore</h1><p> Posts published by people writing with BLOGGER. </p></div>}
+      
 
   <div className="filter-row">
     <button className="filter-chip ">All</button>
