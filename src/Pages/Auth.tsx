@@ -24,6 +24,33 @@ async function signin()
 
   alert("Login Successful!");
 }
+async function logout() {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Logged out");
+}
+async function signup(){
+    const {error} =await supabase.auth.signUp({
+        email:registerEmail,
+        password:registerPassword,
+        options:{
+            data:{
+                full_name:name
+            }
+        }
+    })
+    if(error)
+    {
+        alert(error.message)
+        return
+    }
+    alert("Sign Up successfully !")
+}
   return (
     <>
     
