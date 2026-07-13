@@ -1,8 +1,30 @@
+import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import "../style/reader.css"
 import "../style/style.css"
+import { supabase } from "../libs/supabase";
 const HeroPost = () => {
    const { user } = useAuth();
+   const [heroPost, setHeroPost] = useState<any>(null);
+async function fetchHeroPost() {
+  const { data, error } = await supabase
+    .from("posts")
+    .select("*")
+    .eq("status", "published")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .single();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  setHeroPost(data);
+}
+useEffect(()=>{
+fetchHeroPost()
+},[])
   return (
     <>
     {user ? <div className="feed-header">
@@ -22,17 +44,21 @@ const HeroPost = () => {
   {/* <!-- Featured post: the single bold element on this page --> */}
   <a href="post.html" className="featured">
     <div>
+        {heroPost && <>
       <span className="eyebrow">Editor's pick</span>
-      <h2>What Changes When You Ship Your First Side Project</h2>
-      <p className="excerpt">There's a specific kind of learning that only happens after something is live and a stranger is using it. Notes on the gap between a finished tutorial and a finished product — and why that gap is where the real skill lives.</p>
+      <h2>{heroPost.title}</h2>
+      <p className="excerpt">{heroPost.content.substring(0,150)}...</p>
       <div className="byline">
-        <div className="avatar-sm">T</div>
+        <div className="avatar-sm">{user.user_metadata.full_name.slice(1)}</div>
         <div className="who">
           <strong>Tirth Patel</strong>
           <span>Jul 5, 2026 · 6 min read</span>
         </div>
       </div>
+      </>
+}
     </div>
+        
     <div className="featured-illustration">
       <svg viewBox="0 0 200 150" fill="none">
         <path d="M20 120 C20 60, 70 40, 100 40 C130 40, 180 60, 180 120"
