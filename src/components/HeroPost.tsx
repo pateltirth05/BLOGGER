@@ -1,0 +1,51 @@
+import { useAuth } from "../context/AuthContext";
+import "../style/reader.css"
+import "../style/style.css"
+const HeroPost = () => {
+   const { user } = useAuth();
+  return (
+    <>
+      <div className="feed-header">
+    <h1>Explore</h1>
+    <p>Posts published by people writing with BlogForge.</p>
+  </div>
+
+  <div className="filter-row">
+    <button className="filter-chip ">All</button>
+    <button className="filter-chip">Engineering</button>
+    <button className="filter-chip">Career</button>
+    <button className="filter-chip">Writing</button>
+    <button className="filter-chip">Product</button>
+  </div>
+
+  {/* <!-- Featured post: the single bold element on this page --> */}
+  <a href="post.html" className="featured">
+    <div>
+      <span className="eyebrow">Editor's pick</span>
+      <h2>What Changes When You Ship Your First Side Project</h2>
+      <p className="excerpt">There's a specific kind of learning that only happens after something is live and a stranger is using it. Notes on the gap between a finished tutorial and a finished product — and why that gap is where the real skill lives.</p>
+      <div className="byline">
+        <div className="avatar-sm">T</div>
+        <div className="who">
+          <strong>Tirth Patel</strong>
+          <span>Jul 5, 2026 · 6 min read</span>
+        </div>
+      </div>
+    </div>
+    <div className="featured-illustration">
+      <svg viewBox="0 0 200 150" fill="none">
+        <path d="M20 120 C20 60, 70 40, 100 40 C130 40, 180 60, 180 120"
+              stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M100 40 L100 120" stroke="white" stroke-width="1.3"/>
+        <path d="M35 75 C55 68, 80 68, 95 74" stroke="white" stroke-width="1" opacity="0.5"/>
+        <path d="M35 92 C55 85, 80 85, 95 91" stroke="white" stroke-width="1" opacity="0.5"/>
+        <path d="M105 74 C120 68, 145 68, 165 76" stroke="white" stroke-width="1" opacity="0.5"/>
+        <path d="M105 92 C120 85, 145 85, 165 93" stroke="white" stroke-width="1" opacity="0.5"/>
+      </svg>
+    </div>
+  </a>
+</>
+  )
+}
+
+export default HeroPost
