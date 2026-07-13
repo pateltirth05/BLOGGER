@@ -1,4 +1,7 @@
+import { Route, Router, Routes } from "react-router-dom"
 import { useAuth } from "./context/AuthContext"
+import Explore from "./Pages/Explore"
+
 
 
 function App() {
@@ -6,8 +9,7 @@ function App() {
    console.log(user)
   return (
     <>
- 
-
+     
     </>
   )
 
