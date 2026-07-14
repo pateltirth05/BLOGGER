@@ -51,9 +51,9 @@ fetchHeroPost()
       <h2>{heroPost.title}</h2>
       <p className="excerpt">{heroPost.content.substring(0,150)}..</p>
       <div className="byline">
-        <div className="avatar-sm">T</div>
+        <div className="avatar-sm">{user.user_metadata?.full_name}</div>
         <div className="who">
-          <strong>Tirth Patel</strong>
+          <strong>{user.user_metadata?.full_name}</strong>
           <span>Jul 5, 2026 · 6 min read</span>
         </div>
       </div>

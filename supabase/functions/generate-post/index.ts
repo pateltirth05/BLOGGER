@@ -21,36 +21,37 @@ Deno.serve(async (req)=>{
         contents:[{
           parts:[{
           text: `
-You are a professional blog writer.
+          You are an expert technical blog writer.
 
-Write a blog using this title:
+You are an expert blog writer.
+
+Write a FIRST DRAFT about:
 
 "${title}"
 
 Requirements:
-
-- 350-450 words
-- Friendly tone
-- Beginner friendly
-- 3 headings
-- Small paragraphs
-- No emojis
-- No unnecessary repetition
-- Use Markdown
-- Return only the blog
-`,
+- 350-500 words.
+- Short introduction.
+- Exactly 3 headings.
+- Short paragraphs.
+- Friendly tone.
+- Markdown format.
+- End with a short conclusion.
+- Return only the blog.
+`
           }]
         }],
           generationConfig: {
     temperature: 0.7,
-    maxOutputTokens: 600
+    maxOutputTokens: 2000
   }
       })}
   )
   const result=await response.json()
 
-console.log(result);
-  return new Response(JSON.stringify(result),{ headers:{ ...corsHeaders,"Content-Type": "application/json",}})
+const text = result.candidates[0].content.parts[0].text;
+
+  return new Response(JSON.stringify({content:text,}),{ headers:{ ...corsHeaders,"Content-Type": "application/json",}})
 }catch(err:any){
   return new Response(
       JSON.stringify({

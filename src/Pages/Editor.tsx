@@ -5,11 +5,13 @@ import Navbar from '../components/Navbar'
 import { Link } from "react-router-dom"
 import { supabase } from "../libs/supabase"
 import { useState } from "react"
+import { useAuth } from "../context/AuthContext"
 const Editor = () => {
   const [title,setTitle]=useState("")
   const [content,setContent]=useState("")
 const [loading, setLoading] = useState(false);
 const [postId, setPostId] = useState<number | null>(null);
+const {user}=useAuth()
   async function generateBlog(){
     setLoading(true);
      console.log("Generate clicked");
@@ -23,11 +25,21 @@ const [postId, setPostId] = useState<number | null>(null);
   setLoading(false);
   return;
 }
-setContent(data.candidates[0].content.parts[0].text)
+// console.log(data);
+// console.log(data.candidates);
+// console.log(data.candidates[0]);
+// console.log(data.candidates[0].content);
+// console.log(data.candidates[0].content.parts);
+// setContent(data.content)
+// console.log(data.content);
+console.log(data.content.length);
+console.log(data.content.slice(-100));
+setContent(data.content);
+
 setLoading(false);
   }
 async function saveDraft(){
-  const {data,error}=await supabase.from("posts").insert([{title,content,status:"draft"}]).select().single()
+  const {data,error}=await supabase.from("posts").insert([{title,content,status:"draft",user_id: user?.id,}]).select().single()
   setPostId(data.id);
   if(error){
     alert(error.message)
@@ -97,10 +109,10 @@ async function publishPost() {
 
   <textarea className="content-area" id="contentArea" placeholder="Your generated draft will appear here, ready to edit…" value={content} onChange={(e)=>setContent(e.target.value)}></textarea>
 
-  <div className="editor-footer">
+  {/* <div className="editor-footer">
     <span className="word-count" id="wordCount">0 words</span>
     <span className="word-count" id="statusText">Not saved yet</span>
-  </div>
+  </div> */}
 
 </main>
     </>
