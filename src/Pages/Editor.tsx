@@ -9,8 +9,9 @@ const Editor = () => {
   const [title,setTitle]=useState("")
   const [content,setContent]=useState("")
 const [loading, setLoading] = useState(false);
-setLoading(true);
+const [postId, setPostId] = useState<number | null>(null);
   async function generateBlog(){
+    setLoading(true);
      console.log("Generate clicked");
     const {data,error}=await supabase.functions.invoke("generate-post",{
       body:{
@@ -26,13 +27,34 @@ setContent(data.candidates[0].content.parts[0].text)
 setLoading(false);
   }
 async function saveDraft(){
-  const {error}=await supabase.from("posts").insert([{title,content,status:"draft"}])
-  alert("Draft Saved");
+  const {data,error}=await supabase.from("posts").insert([{title,content,status:"draft"}]).select().single()
+  setPostId(data.id);
   if(error){
     alert(error.message)
     return
   }
+  
+  alert("Draft Saved");
+}
+async function publishPost() {
+  if (!postId) {
+    alert("Save the draft first.");
+    return;
+  }
 
+  const { error } = await supabase
+    .from("posts")
+    .update({
+      status: "published",
+    })
+    .eq("id", postId);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Post Published!");
 }
   return (
     <>
@@ -46,7 +68,7 @@ async function saveDraft(){
     </Link>
     <div className="editor-actions">
       <button className="btn btn-outline btn-sm" id="saveDraftBtn" onClick={saveDraft}>Save draft</button>
-      <button className="btn btn-primary btn-sm" id="publishBtn" disabled>Publish</button>
+      <button className="btn btn-primary btn-sm" id="publishBtn" onClick={publishPost}>Publish</button>
     </div>
   </div>
 
