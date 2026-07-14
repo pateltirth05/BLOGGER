@@ -1,8 +1,56 @@
-import React from 'react'
-
+// import React from 'react'
+import "../style/editor.css"
+import "../style/style.css"
+import Navbar from '../components/Navbar'
+import { Link } from "react-router-dom"
 const Editor = () => {
   return (
-    <div>Editor</div>
+    <>
+    <Navbar/>
+    <main className="editor-shell">
+
+  <div className="editor-status">
+    <Link to={"/dashboard"} className="back-link">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 1.5L2 6l5.5 4.5" stroke="#55554f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to dashboard
+    </Link>
+    <div className="editor-actions">
+      <button className="btn btn-outline btn-sm" id="saveDraftBtn">Save draft</button>
+      <button className="btn btn-primary btn-sm" id="publishBtn" disabled>Publish</button>
+    </div>
+  </div>
+
+  <textarea className="title-input" id="titleInput" placeholder="Give your post a title…" rows={1}></textarea>
+  <div className="title-hint">This is the only input BlogForge needs to write a first draft.</div>
+
+  <div className="generate-block">
+    <div className="gen-copy">
+      <strong>Ready when you are</strong>
+      <span>Generates a full draft — intro, sections, conclusion — for you to edit below.</span>
+    </div>
+    <button className="btn btn-primary btn-generate" id="generateBtn">
+      <span className="spinner"></span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="gen-icon"><path d="M7 1l1.2 3.8L12 6l-3.8 1.2L7 11l-1.2-3.8L2 6l3.8-1.2L7 1z" fill="white"/></svg>
+      <span className="gen-label">Generate draft</span>
+    </button>
+  </div>
+
+  <div className="review-note" id="reviewNote">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{flexShrink:'0',marginTop:'1px'}}><circle cx="8" cy="8" r="7" stroke="#111" stroke-width="1.3"/><path d="M8 5v3.5M8 11h.01" stroke="#111" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <div><strong>This is a first draft.</strong> Read it over, fix anything that doesn't sound like you, then save or publish.</div>
+  </div>
+
+  <div className="content-divider"></div>
+
+  <textarea className="content-area" id="contentArea" placeholder="Your generated draft will appear here, ready to edit…"></textarea>
+
+  <div className="editor-footer">
+    <span className="word-count" id="wordCount">0 words</span>
+    <span className="word-count" id="statusText">Not saved yet</span>
+  </div>
+
+</main>
+    </>
   )
 }
 

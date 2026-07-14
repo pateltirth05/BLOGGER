@@ -12,15 +12,17 @@ async function fetchHeroPost() {
     .select("*")
     .eq("status", "published")
     .order("created_at", { ascending: false })
-    .limit(1)
-    .single();
+    // .limit(1)
+    // .single();
 
   if (error) {
     console.error(error);
     return;
   }
-
-  setHeroPost(data);
+if (data && data.length > 0) {
+  setHeroPost(data[0]);
+  //setPosts(data.slice(1));
+}
 }
 useEffect(()=>{
 fetchHeroPost()
@@ -47,9 +49,9 @@ fetchHeroPost()
         {heroPost && <>
       <span className="eyebrow">Editor's pick</span>
       <h2>{heroPost.title}</h2>
-      <p className="excerpt">{heroPost.content.substring(0,150)}...</p>
+      <p className="excerpt">{heroPost.content.substring(0,150)}..</p>
       <div className="byline">
-        <div className="avatar-sm">{user.user_metadata.full_name.slice(1)}</div>
+        <div className="avatar-sm">T</div>
         <div className="who">
           <strong>Tirth Patel</strong>
           <span>Jul 5, 2026 · 6 min read</span>
