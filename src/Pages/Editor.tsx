@@ -3,7 +3,37 @@ import "../style/editor.css"
 import "../style/style.css"
 import Navbar from '../components/Navbar'
 import { Link } from "react-router-dom"
+import { supabase } from "../libs/supabase"
+import { useState } from "react"
 const Editor = () => {
+  const [title,setTitle]=useState("")
+  const [content,setContent]=useState("")
+const [loading, setLoading] = useState(false);
+setLoading(true);
+  async function generateBlog(){
+     console.log("Generate clicked");
+    const {data,error}=await supabase.functions.invoke("generate-post",{
+      body:{
+        title,
+      }
+    })
+      if (error) {
+  console.error(error);
+  setLoading(false);
+  return;
+}
+setContent(data.candidates[0].content.parts[0].text)
+setLoading(false);
+  }
+async function saveDraft(){
+  const {error}=await supabase.from("posts").insert([{title,content,status:"draft"}])
+  alert("Draft Saved");
+  if(error){
+    alert(error.message)
+    return
+  }
+
+}
   return (
     <>
     <Navbar/>
@@ -15,12 +45,13 @@ const Editor = () => {
       Back to dashboard
     </Link>
     <div className="editor-actions">
-      <button className="btn btn-outline btn-sm" id="saveDraftBtn">Save draft</button>
+      <button className="btn btn-outline btn-sm" id="saveDraftBtn" onClick={saveDraft}>Save draft</button>
       <button className="btn btn-primary btn-sm" id="publishBtn" disabled>Publish</button>
     </div>
   </div>
 
-  <textarea className="title-input" id="titleInput" placeholder="Give your post a title…" rows={1}></textarea>
+  <textarea className="title-input" id="titleInput" placeholder="Give your post a title…" rows={1}  value={title}
+  onChange={(e) => setTitle(e.target.value)}></textarea>
   <div className="title-hint">This is the only input BlogForge needs to write a first draft.</div>
 
   <div className="generate-block">
@@ -28,10 +59,10 @@ const Editor = () => {
       <strong>Ready when you are</strong>
       <span>Generates a full draft — intro, sections, conclusion — for you to edit below.</span>
     </div>
-    <button className="btn btn-primary btn-generate" id="generateBtn">
+    <button className="btn btn-primary btn-generate" id="generateBtn" disabled={loading} onClick={generateBlog}>
       <span className="spinner"></span>
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="gen-icon"><path d="M7 1l1.2 3.8L12 6l-3.8 1.2L7 11l-1.2-3.8L2 6l3.8-1.2L7 1z" fill="white"/></svg>
-      <span className="gen-label">Generate draft</span>
+      <span className="gen-label">{loading ? "Generating..." : "Generate Draft"}</span>
     </button>
   </div>
 
@@ -42,7 +73,7 @@ const Editor = () => {
 
   <div className="content-divider"></div>
 
-  <textarea className="content-area" id="contentArea" placeholder="Your generated draft will appear here, ready to edit…"></textarea>
+  <textarea className="content-area" id="contentArea" placeholder="Your generated draft will appear here, ready to edit…" value={content} onChange={(e)=>setContent(e.target.value)}></textarea>
 
   <div className="editor-footer">
     <span className="word-count" id="wordCount">0 words</span>
