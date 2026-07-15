@@ -101,6 +101,7 @@ async function publishPost() {
           content,
           status: "published",
           user_id: user?.id,
+            author_name: user.user_metadata.full_name,
         },
       ]);
 

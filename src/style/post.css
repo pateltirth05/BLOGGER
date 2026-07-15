@@ -1,0 +1,136 @@
+.post-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 100px;
+}
+
+.post-meta-top {
+  margin-bottom: 28px;
+}
+
+.post-title {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 20px;
+}
+
+.post-byline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--gray-300);
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.post-actions { display: flex; gap: 10px; }
+
+.post-body {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--black);
+}
+
+.post-body p { margin: 0 0 24px; }
+
+.post-body h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 40px 0 16px;
+}
+
+.ai-disclosure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--gray-500);
+  border: 1px solid var(--gray-300);
+  border-radius: 100px;
+  padding: 6px 14px;
+  width: fit-content;
+  margin: 36px 0 0;
+}
+
+/* ---------- Comments ---------- */
+
+.comments-section {
+  margin-top: 60px;
+  padding-top: 36px;
+  border-top: 1px solid var(--gray-300);
+}
+
+.comments-heading {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+
+.comment-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 36px;
+  align-items: flex-start;
+}
+
+.comment-form textarea {
+  flex: 1;
+  min-height: 70px;
+  padding: 12px 14px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 14px;
+  resize: vertical;
+}
+
+.comment-form textarea:focus { outline: none; border-color: var(--black); }
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.comment {
+  display: flex;
+  gap: 12px;
+}
+
+.comment-body { flex: 1; }
+
+.comment-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.comment-head strong { font-size: 13.5px; font-weight: 700; }
+.comment-head span { font-size: 12px; color: var(--gray-500); }
+
+.comment-text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--black);
+  margin: 0;
+}
+
+.comment-reply-btn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-500);
+  margin-top: 6px;
+  display: inline-block;
+}
+
+.comment-reply-btn:hover { color: var(--black); }
+
+@media (max-width: 600px) {
+  .post-title { font-size: 27px; }
+}

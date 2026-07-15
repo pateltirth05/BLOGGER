@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import "../style/reader.css"
 import "../style/style.css"
 import { supabase } from "../libs/supabase";
+import { Link } from "react-router-dom";
 const HeroPost = () => {
    const { user } = useAuth();
    const [heroPost, setHeroPost] = useState<any>(null);
@@ -44,16 +45,16 @@ fetchHeroPost()
   </div>
 
   {/* <!-- Featured post: the single bold element on this page --> */}
-  <a href="post.html" className="featured">
+  <Link to={"/post/:id"} className="featured">
     <div>
         {heroPost && <>
       <span className="eyebrow">Editor's pick</span>
       <h2>{heroPost.title}</h2>
       <p className="excerpt">{heroPost.content.substring(0,150)}..</p>
       <div className="byline">
-        <div className="avatar-sm">{user.user_metadata?.full_name}</div>
+        <div className="avatar-sm">{heroPost.author_name}</div>
         <div className="who">
-          <strong>{user.user_metadata?.full_name}</strong>
+          <strong>{heroPost.author_name}</strong>
           <span>{new Date(heroPost.created_at).toLocaleDateString()}</span>
         </div>
       </div>
@@ -72,7 +73,7 @@ fetchHeroPost()
         <path d="M105 92 C120 85, 145 85, 165 93" stroke="white" stroke-width="1" opacity="0.5"/>
       </svg>
     </div>
-  </a>
+  </Link>
 
 </>
   )
