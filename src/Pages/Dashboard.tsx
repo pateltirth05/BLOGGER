@@ -51,65 +51,65 @@ fetchData()
     
     <Navbar/>
     
-<main class="container">
+<main className="container">
 
-  <div class="page-header">
+  <div className="page-header">
     <div>
       <p>Here is your Email :- {user.email}</p>
       <h1>Your posts </h1>
       <p>Titles in, drafts out. Review before you publish.</p>
     </div>
-    <Link to={"/editor"} class="btn btn-primary">
+    <Link to={"/editor"} className="btn btn-primary">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
       New post
     </Link>
   </div>
-  <div class="stats-row">
-    <div class="stat-card">
-      <div class="num">{loading ? "Loading..." : posts.length }</div>
-      <div class="label">Total posts</div>
+  <div className="stats-row">
+    <div className="stat-card">
+      <div className="num">{loading ? "Loading..." : posts.length }</div>
+      <div className="label">Total posts</div>
     </div>
-    <div class="stat-card">
-      <div class="num">{loading ? "Loading..." : drafts.length}</div>
-      <div class="label">Drafts awaiting review</div>
+    <div className="stat-card">
+      <div className="num">{loading ? "Loading..." : drafts.length}</div>
+      <div className="label">Drafts awaiting review</div>
     </div>
-    <div class="stat-card">
-      <div class="num">{loading ? "Loading..." : published.length}</div>
-      <div class="label">Reviewed &amp; ready</div>
+    <div className="stat-card">
+      <div className="num">{loading ? "Loading..." : published.length}</div>
+      <div className="label">Reviewed &amp; ready</div>
     </div>
   </div>
    {/* <!-- Post grid: populated from Supabase `posts` table where user_id = current user --> */}
-  <div class="post-grid" id="postGrid">
+  <div className="post-grid" id="postGrid">
 
    
-    { posts ? <> <Link to={"/editor"} class="post-card new">
-      <div class="plus">+</div>
+    { posts ? <> <Link to={"/editor"} className="post-card new">
+      <div className="plus">+</div>
       <div>Start a new post</div>
     </Link>
      {drafts.map((draft)=>(
- <div class="post-card">
-      <div class="top-row">
+ <div className="post-card">
+      <div className="top-row">
         <h3>{draft.title}</h3>
-        <span class="badge draft">{draft.status}</span>
+        <span className="badge draft">{draft.status}</span>
       </div>
-      <p class="excerpt">{draft.content}</p>
-      <div class="meta-row">
+      <p className="excerpt">{draft.content}</p>
+      <div className="meta-row">
         <span>{new Date(draft.created_at).toLocaleDateString()}</span>
-        <button onClick={()=>deletePost(draft.id)} class="btn btn-primary btn-sm">Delete</button>
+        <button onClick={()=>deletePost(draft.id)} className="btn btn-primary btn-sm">Delete</button>
         <Link to={`/editor/${draft.id}`}>Edit →</Link>
       </div>
     </div>
  ))}
     {published.map((publish)=>(
-       <div class="post-card">
-      <div class="top-row">
+       <div className="post-card">
+      <div className="top-row">
         <h3>{publish.title}</h3>
-        <span class="badge reviewed">{publish.status}</span>
+        <span className="badge reviewed">{publish.status}</span>
       </div>
-      <p class="excerpt">{publish.content}</p>
-      <div class="meta-row">
+      <p className="excerpt">{publish.content}</p>
+      <div className="meta-row">
         <span>{new Date(publish.created_at).toLocaleDateString()}</span>
-         <button onClick={()=>deletePost(publish.id)} class='btn btn-primary btn-sm'>Delete</button>
+         <button onClick={()=>deletePost(publish.id)} className='btn btn-primary btn-sm'>Delete</button>
        <Link to={`/editor/${publish.id}`}>Edit →</Link>
       </div>
     </div>
@@ -128,7 +128,7 @@ fetchData()
     </svg>
     <h2>No posts yet</h2>
     <p>Give your first idea a title. BlogForge writes the draft — you make it sound like you.</p>
-    <a href="editor.html" class="btn btn-primary">Write your first post</a>
+    <a href="editor.html" className="btn btn-primary">Write your first post</a>
   </div>
 
    </>}
@@ -144,8 +144,8 @@ fetchData()
   </div>
 
   {/* <!-- Empty state: shown instead of #postGrid content when the user has zero posts.
-       Toggle by adding class="empty-state" display + hiding postGrid in app.js --> */}
-  <div class="empty-state" id="emptyState">
+       Toggle by adding className="empty-state" display + hiding postGrid in app.js --> */}
+  <div className="empty-state" id="emptyState">
     <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M40 130 C40 60, 100 40, 110 40 C120 40, 180 60, 180 130"
             stroke="#111" stroke-width="1.4" stroke-linecap="round"/>
@@ -158,7 +158,7 @@ fetchData()
     </svg>
     <h2>No posts yet</h2>
     <p>Give your first idea a title. BlogForge writes the draft — you make it sound like you.</p>
-    <a href="editor.html" class="btn btn-primary">Write your first post</a>
+    <a href="editor.html" className="btn btn-primary">Write your first post</a>
   </div>
   </main>
 
