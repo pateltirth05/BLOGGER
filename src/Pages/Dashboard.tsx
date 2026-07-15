@@ -36,6 +36,16 @@ console.log(data);
       fetchData()
 
   },[])
+  async function deletePost(id:number)
+  {
+    const {error}=await supabase.from("posts").delete().eq("id",id)
+    alert("Post Deleted")
+     if (error) {
+    alert(error.message);
+    return;
+  }
+fetchData()
+  }
   return (
     <>
     
@@ -85,7 +95,8 @@ console.log(data);
       <p class="excerpt">{draft.content}</p>
       <div class="meta-row">
         <span>{new Date(draft.created_at).toLocaleDateString()}</span>
-        <a href="editor.html">Edit →</a>
+        <button onClick={()=>deletePost(draft.id)} class="btn btn-primary btn-sm">Delete</button>
+        <Link to={`/editor/${draft.id}`}>Edit →</Link>
       </div>
     </div>
  ))}
@@ -98,7 +109,8 @@ console.log(data);
       <p class="excerpt">{publish.content}</p>
       <div class="meta-row">
         <span>{new Date(publish.created_at).toLocaleDateString()}</span>
-        <a href="editor.html">Edit →</a>
+         <button onClick={()=>deletePost(publish.id)} class='btn btn-primary btn-sm'>Delete</button>
+       <Link to={`/editor/${draft.id}`}>Edit →</Link>
       </div>
     </div>
     ))}

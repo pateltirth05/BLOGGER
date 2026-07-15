@@ -21,7 +21,7 @@ async function fetchHeroPost() {
   }
 if (data && data.length > 0) {
   setHeroPost(data[0]);
-  //setPosts(data.slice(1));
+  // setPosts(data.slice(1));
 }
 }
 useEffect(()=>{
@@ -30,7 +30,7 @@ fetchHeroPost()
   return (
     <>
     {user ? <div className="feed-header">
-    <h1>Hello , {user.user_metadata?.full_name || "Writer !"}</h1>
+    <h1>Hello , {user.user_metadata?.email || "Writer !"}</h1>
     <p>Discover amazing stories written with AI.</p>
   </div> :<div> <h1>Explore</h1><p> Posts published by people writing with BLOGGER. </p></div>}
       
@@ -54,7 +54,7 @@ fetchHeroPost()
         <div className="avatar-sm">{user.user_metadata?.full_name}</div>
         <div className="who">
           <strong>{user.user_metadata?.full_name}</strong>
-          <span>Jul 5, 2026 · 6 min read</span>
+          <span>{new Date(heroPost.created_at).toLocaleDateString()}</span>
         </div>
       </div>
       </>
@@ -73,6 +73,7 @@ fetchHeroPost()
       </svg>
     </div>
   </a>
+
 </>
   )
 }
