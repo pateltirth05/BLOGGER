@@ -37,6 +37,7 @@ const Explore = () => {
     <Navbar/>
     <div className="container">
 <HeroPost/>
+{loading ? "Loading...": 
     <div className="article-grid">
 {otherPosts.map((post)=>(
   <>
@@ -56,7 +57,7 @@ const Explore = () => {
 ))}
     
 
-  </div>
+  </div>}
     </div>
     </>
   )

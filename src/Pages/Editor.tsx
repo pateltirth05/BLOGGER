@@ -11,14 +11,14 @@ const Editor = () => {
   const [title,setTitle]=useState("")
   const [content,setContent]=useState("")
 const [loading, setLoading] = useState(false);
-const [postId, setPostId] = useState<number | null>(null);
+// const [postId, setPostId] = useState<number | null>(null);
 // const[editData,seteditData]=useState<string | object>("")
 const {user}=useAuth()
 const {id}=useParams()
   async function generateBlog(){
     setLoading(true);
     //  console.log("Generate clicked");
-    const {data,error}=await supabase.functions.invoke("generate-post",{
+    const {error}=await supabase.functions.invoke("generate-post",{
       body:{
         title,
       }
@@ -63,7 +63,7 @@ async function saveDraft(){
  }
  else{
    const {data,error}=await supabase.from("posts").insert([{title,content,status:"draft",user_id: user?.id,}]).select().single()
-  setPostId(data.id);
+  // setPostId(data.id);
   if(error){
     alert(error.message)
     return

@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom"
-import { useAuth } from "./context/AuthContext"
+
 import Explore from "./Pages/Explore"
 import Dashboard from "./Pages/Dashboard"
 import Editor from "./Pages/Editor"
