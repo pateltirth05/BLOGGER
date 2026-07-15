@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import "../style/reader.css"
 import "../style/style.css"
 import { supabase } from "../libs/supabase";
-import { Link } from "react-router-dom";
+import { data, Link } from "react-router-dom";
 const HeroPost = () => {
    const { user } = useAuth();
    const [heroPost, setHeroPost] = useState<any>(null);
@@ -28,6 +28,7 @@ if (data && data.length > 0) {
 useEffect(()=>{
 fetchHeroPost()
 },[])
+const text = heroPost?.author_name?.charAt(0).toUpperCase();
 
   return (
     <>
@@ -54,7 +55,7 @@ fetchHeroPost()
       <h2>{heroPost.title}</h2>
       <p className="excerpt">{heroPost.content.substring(0,150)}..</p>
       <div className="byline">
-        <div className="avatar-sm">{heroPost.author_name}</div>
+        <div className="avatar-sm">{text || "*"}</div>
         <div className="who">
           <strong>{heroPost.author_name}</strong>
           <span>{new Date(heroPost.created_at).toLocaleDateString()}</span>

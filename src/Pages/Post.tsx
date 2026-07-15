@@ -6,7 +6,7 @@ import "../style/style.css"
 import { useEffect, useState } from 'react'
 import { supabase } from '../libs/supabase'
 const Post = () => {
-  const [post,setPost]=useState(null)
+  const [post,setPost]=useState<any | null >(null)
   const {id}=useParams()
 
   async function fetchPost()
@@ -23,6 +23,32 @@ const Post = () => {
   useEffect(()=>{
     fetchPost()
   },[id])
+    if (!post) {
+    return (
+      <>
+        <Navbar />
+        <main className="post-shell">
+          <h2>Loading...</h2>
+        </main>
+      </>
+    );
+  }
+  async function sharePost() {
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: post.title,
+        text: post.content.substring(0, 100),
+        url: window.location.href,
+      });
+    } catch (err) {
+      console.log("Share cancelled");
+    }
+  } else {
+    navigator.clipboard.writeText(window.location.href);
+    alert("Link copied to clipboard!");
+  }
+}
   return ( 
     <>
    <Navbar/>
@@ -49,7 +75,7 @@ const Post = () => {
     </div>
     <div className="post-actions">
       {/* <button className="btn btn-outline btn-sm">♡ 34</button> */}
-      <button className="btn btn-outline btn-sm">Share</button>
+      <button className="btn btn-outline btn-sm" onClick={sharePost}>Share</button>
     </div>
   </div>
 
