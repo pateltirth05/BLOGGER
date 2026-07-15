@@ -1,4 +1,4 @@
-import { data, Link } from "react-router-dom"
+import {  Link } from "react-router-dom"
 import HeroPost from "../components/HeroPost"
 import Navbar from "../components/Navbar"
 import "../style/reader.css"
@@ -31,6 +31,7 @@ const Explore = () => {
   useEffect(()=>{
     fetchPosts()
   },[])
+  
   return (
     <>
     <Navbar/>
@@ -46,7 +47,7 @@ const Explore = () => {
       <h3></h3>
       <p className="excerpt">{post.content}</p>
       <div className="byline">
-        <div className="avatar-sm">T</div>
+        <div className="avatar-sm">{post?.author_name?.charAt(0).toUpperCase() || "*"}</div>
         <div className="who"><strong>{post.author_name}</strong><span>{new Date(post.created_at).toLocaleDateString()}</span></div>
       </div>
      

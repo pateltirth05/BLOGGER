@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import "../style/reader.css"
 import "../style/style.css"
 import { supabase } from "../libs/supabase";
-import { data, Link } from "react-router-dom";
+import {  Link } from "react-router-dom";
 const HeroPost = () => {
    const { user } = useAuth();
    const [heroPost, setHeroPost] = useState<any>(null);

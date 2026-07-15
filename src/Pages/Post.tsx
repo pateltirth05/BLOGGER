@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import "../style/post.css"
 import "../style/style.css"
+import ReactMarkdown from "react-markdown";
 import { useEffect, useState } from 'react'
 import { supabase } from '../libs/supabase'
 const Post = () => {
@@ -49,6 +50,7 @@ const Post = () => {
     alert("Link copied to clipboard!");
   }
 }
+const text = post?.author_name?.charAt(0).toUpperCase();
   return ( 
     <>
    <Navbar/>
@@ -67,7 +69,7 @@ const Post = () => {
 
   <div className="post-byline-row">
     <div className="byline">
-      <div className="avatar-sm">{post.title}</div>
+      <div className="avatar-sm">{text || "*"}</div>
       <div className="who">
         <strong>{post.author_name}</strong>
         <span>{new Date(post.created_at).toLocaleString()}</span>
@@ -80,7 +82,10 @@ const Post = () => {
   </div>
 
   <article className="post-body">
-    <p>{post.content}</p>
+    <ReactMarkdown>
+    {post.content}
+
+    </ReactMarkdown>
 
     <div className="ai-disclosure">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1l1.1 3.4L10.5 5.5l-3.4 1.1L6 10l-1.1-3.4L1.5 5.5l3.4-1.1L6 1z" fill="#9a9a95"/></svg>

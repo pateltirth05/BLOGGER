@@ -21,23 +21,22 @@ Deno.serve(async (req)=>{
         contents:[{
           parts:[{
           text: `
-          You are an expert technical blog writer.
+        
+You are a professional SEO blog writer.
 
-You are an expert blog writer.
-
-Write a FIRST DRAFT about:
+Write a blog article with the following title:
 
 "${title}"
 
-Requirements:
-- 350-500 words.
-- Short introduction.
-- Exactly 3 headings.
-- Short paragraphs.
-- Friendly tone.
-- Markdown format.
-- End with a short conclusion.
-- Return only the blog.
+Rules:
+- Do NOT greet the reader.
+- Do NOT say "It's wonderful" or "Let's dive in."
+- Do NOT mention that you are an AI.
+- Start directly with the introduction.
+- Use Markdown headings.
+- Write 400–600 words.
+- End with a conclusion.
+- Return ONLY the blog content.
 `
           }]
         }],

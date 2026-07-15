@@ -1,6 +1,7 @@
 // import React from 'react'
 import "../style/editor.css"
 import "../style/style.css"
+
 import Navbar from '../components/Navbar'
 import { Link, useParams } from "react-router-dom"
 import { supabase } from "../libs/supabase"
@@ -49,6 +50,7 @@ async function saveDraft(){
         title,
         content,
         status: "draft",
+ author_name: user?.user_metadata?.full_name,
       })
       .eq("id", id);
 
@@ -81,6 +83,7 @@ async function publishPost() {
         title,
         content,
         status: "published",
+         author_name: user?.user_metadata?.full_name,
       })
       .eq("id", id);
 
@@ -130,6 +133,9 @@ useEffect(()=>{
   }
   fetchData()
 },[id])
+// console.log(user);
+// console.log(user?.user_metadata);
+// console.log(user?.user_metadata?.full_name);
   return (
     <>
     <Navbar/>
