@@ -62,7 +62,7 @@ async function saveDraft(){
     alert("Draft Updated!");
  }
  else{
-   const {data,error}=await supabase.from("posts").insert([{title,content,status:"draft",user_id: user?.id,}]).select().single()
+   const {error}=await supabase.from("posts").insert([{title,content,status:"draft",user_id: user?.id,}]).select().single()
   // setPostId(data.id);
   if(error){
     alert(error.message)
