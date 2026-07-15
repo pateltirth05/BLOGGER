@@ -110,7 +110,7 @@ fetchData()
       <div class="meta-row">
         <span>{new Date(publish.created_at).toLocaleDateString()}</span>
          <button onClick={()=>deletePost(publish.id)} class='btn btn-primary btn-sm'>Delete</button>
-       <Link to={`/editor/${draft.id}`}>Edit →</Link>
+       <Link to={`/editor/${publish.id}`}>Edit →</Link>
       </div>
     </div>
     ))}

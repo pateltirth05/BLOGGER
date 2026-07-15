@@ -2,16 +2,18 @@
 import "../style/editor.css"
 import "../style/style.css"
 import Navbar from '../components/Navbar'
-import { Link } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import { supabase } from "../libs/supabase"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useAuth } from "../context/AuthContext"
 const Editor = () => {
   const [title,setTitle]=useState("")
   const [content,setContent]=useState("")
 const [loading, setLoading] = useState(false);
 const [postId, setPostId] = useState<number | null>(null);
+// const[editData,seteditData]=useState<string | object>("")
 const {user}=useAuth()
+const {id}=useParams()
   async function generateBlog(){
     setLoading(true);
      console.log("Generate clicked");
@@ -39,7 +41,26 @@ setContent(data.content);
 setLoading(false);
   }
 async function saveDraft(){
-  const {data,error}=await supabase.from("posts").insert([{title,content,status:"draft",user_id: user?.id,}]).select().single()
+ if(id)
+ {
+ const { error } = await supabase
+      .from("posts")
+      .update({
+        title,
+        content,
+        status: "draft",
+      })
+      .eq("id", id);
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    alert("Draft Updated!");
+ }
+ else{
+   const {data,error}=await supabase.from("posts").insert([{title,content,status:"draft",user_id: user?.id,}]).select().single()
   setPostId(data.id);
   if(error){
     alert(error.message)
@@ -47,27 +68,67 @@ async function saveDraft(){
   }
   
   alert("Draft Saved");
+ }
 }
 async function publishPost() {
-  if (!postId) {
-    alert("Save the draft first.");
-    return;
+
+  if (id) {
+    // Publish existing post
+
+    const { error } = await supabase
+      .from("posts")
+      .update({
+        title,
+        content,
+        status: "published",
+      })
+      .eq("id", id);
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    alert("Post Published!");
+  } else {
+    // Create and publish new post
+
+    const { error } = await supabase
+      .from("posts")
+      .insert([
+        {
+          title,
+          content,
+          status: "published",
+          user_id: user?.id,
+        },
+      ]);
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    alert("Post Published!");
   }
-
-  const { error } = await supabase
-    .from("posts")
-    .update({
-      status: "published",
-    })
-    .eq("id", postId);
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  alert("Post Published!");
 }
+async function fetchData()
+{
+    const {data,error}=await supabase.from("posts").select("*").eq("id",id).single()
+    if(error){
+      console.log(error.message)
+      return
+    }
+    setTitle(data.title)
+    setContent(data.content);
+}
+useEffect(()=>{
+  if(!id)
+  {
+    return
+  }
+  fetchData()
+},[id])
   return (
     <>
     <Navbar/>

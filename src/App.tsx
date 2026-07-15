@@ -22,6 +22,9 @@ function App() {
       <Route path="/editor" element={   <ProtectedRoute>
       <Editor/>
     </ProtectedRoute>}/>
+    <Route path="/editor/:id" element={   <ProtectedRoute>
+      <Editor/>
+    </ProtectedRoute>}/>
       <Route path="/auth" element={<Auth/>}/>
       <Route path="/post/:id" element={<Post/>}/>
      </Routes>
