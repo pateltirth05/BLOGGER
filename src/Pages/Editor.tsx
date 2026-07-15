@@ -17,7 +17,7 @@ const {user}=useAuth()
 const {id}=useParams()
   async function generateBlog(){
     setLoading(true);
-     console.log("Generate clicked");
+    //  console.log("Generate clicked");
     const {data,error}=await supabase.functions.invoke("generate-post",{
       body:{
         title,
@@ -35,9 +35,9 @@ const {id}=useParams()
 // console.log(data.candidates[0].content.parts);
 // setContent(data.content)
 // console.log(data.content);
-console.log(data.content.length);
-console.log(data.content.slice(-100));
-setContent(data.content);
+// console.log(data.content.length);
+// console.log(data.content.slice(-100));
+// setContent(data.content);
 
 setLoading(false);
   }

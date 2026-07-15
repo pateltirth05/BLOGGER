@@ -29,7 +29,7 @@ setDrafts(data.filter(post=>post.status=="draft"))
 setPublished(data.filter(post=>post.status=="published"))
 setLoading(false)
 
-console.log(data);
+// console.log(data);
   }
 
   useEffect(()=>{
