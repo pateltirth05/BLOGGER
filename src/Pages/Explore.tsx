@@ -36,18 +36,18 @@ const Explore = () => {
     <Navbar/>
     <div className="container">
 <HeroPost/>
-    <div class="article-grid">
+    <div className="article-grid">
 {otherPosts.map((post)=>(
   <>
-  <Link to={"/post/:id"} class="article-card">
-      <div class="article-thumb">
+  <Link to={`/post/${post.id}`} className="article-card">
+      <div className="article-thumb">
         <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="18" stroke="#111" stroke-width="1.2"/><path d="M30 12v6M30 42v6M12 30h6M42 30h6" stroke="#111" stroke-width="1.2"/></svg>
       </div>
       <h3></h3>
-      <p class="excerpt">{post.content}</p>
-      <div class="byline">
-        <div class="avatar-sm">T</div>
-        <div class="who"><strong>{post.author_name}</strong><span>{new Date(post.created_at).toLocaleDateString()}</span></div>
+      <p className="excerpt">{post.content}</p>
+      <div className="byline">
+        <div className="avatar-sm">T</div>
+        <div className="who"><strong>{post.author_name}</strong><span>{new Date(post.created_at).toLocaleDateString()}</span></div>
       </div>
      
     </Link>
