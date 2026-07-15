@@ -18,11 +18,13 @@ const {id}=useParams()
   async function generateBlog(){
     setLoading(true);
     //  console.log("Generate clicked");
-    const {error}=await supabase.functions.invoke("generate-post",{
+    const {data,error}=await supabase.functions.invoke("generate-post",{
       body:{
         title,
       }
     })
+    console.log(data)
+    console.log(error)
       if (error) {
   console.error(error);
   setLoading(false);
@@ -37,7 +39,7 @@ const {id}=useParams()
 // console.log(data.content);
 // console.log(data.content.length);
 // console.log(data.content.slice(-100));
-// setContent(data.content);
+ setContent(data.content);
 
 setLoading(false);
   }
@@ -62,7 +64,7 @@ async function saveDraft(){
     alert("Draft Updated!");
  }
  else{
-   const {error}=await supabase.from("posts").insert([{title,content,status:"draft",user_id: user?.id,}]).select().single()
+   const {error}=await supabase.from("posts").insert([{title,content,status:"draft",user_id: user?.id, author_name: user?.user_metadata?.full_name,}]).select().single()
   // setPostId(data.id);
   if(error){
     alert(error.message)
